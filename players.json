@@ -1,0 +1,22 @@
+[
+  { "id": 1, "name": "Rui Muralha", "pos": "GK", "ovr": 86, "country": "PT", "era": "Atual" },
+  { "id": 2, "name": "Bruno Luvas", "pos": "GK", "ovr": 84, "country": "BR", "era": "Clássico" },
+  { "id": 3, "name": "Fábio Barreira", "pos": "LB", "ovr": 85, "country": "PT", "era": "Atual" },
+  { "id": 4, "name": "Mateus Ala", "pos": "LB", "ovr": 83, "country": "ES", "era": "Ouro" },
+  { "id": 5, "name": "Tiago Rocha", "pos": "CB", "ovr": 88, "country": "PT", "era": "Lendas" },
+  { "id": 6, "name": "Carlos Ferro", "pos": "CB", "ovr": 87, "country": "BR", "era": "Clássico" },
+  { "id": 7, "name": "André Pedra", "pos": "CB", "ovr": 85, "country": "FR", "era": "Atual" },
+  { "id": 8, "name": "Nuno Corredor", "pos": "RB", "ovr": 86, "country": "PT", "era": "Ouro" },
+  { "id": 9, "name": "Lucas Raio", "pos": "RB", "ovr": 84, "country": "AR", "era": "Atual" },
+  { "id": 10, "name": "Diogo Maestro", "pos": "CM", "ovr": 90, "country": "PT", "era": "Ouro" },
+  { "id": 11, "name": "Rafael Tempo", "pos": "CM", "ovr": 88, "country": "ES", "era": "Ouro" },
+  { "id": 12, "name": "Henrique Motor", "pos": "CM", "ovr": 86, "country": "DE", "era": "Clássico" },
+  { "id": 13, "name": "Vítor Passe", "pos": "CM", "ovr": 85, "country": "IT", "era": "Lendas" },
+  { "id": 14, "name": "Gonçalo Finta", "pos": "LW", "ovr": 89, "country": "PT", "era": "Atual" },
+  { "id": 15, "name": "Caio Sombra", "pos": "LW", "ovr": 87, "country": "BR", "era": "Lendas" },
+  { "id": 16, "name": "Tomás Golo", "pos": "ST", "ovr": 91, "country": "PT", "era": "Lendas" },
+  { "id": 17, "name": "Diego Flecha", "pos": "ST", "ovr": 89, "country": "AR", "era": "Ouro" },
+  { "id": 18, "name": "Hugo Tanque", "pos": "ST", "ovr": 86, "country": "DE", "era": "Atual" },
+  { "id": 19, "name": "Miguel Brisa", "pos": "RW", "ovr": 88, "country": "ES", "era": "Atual" },
+  { "id": 20, "name": "Paulo Curva", "pos": "RW", "ovr": 85, "country": "FR", "era": "Clássico" }
+]

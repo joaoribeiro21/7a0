@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu 7a0 Draft</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Cabeçalho -->
+  <header>
+    <h1>7a0 Draft</h1>
+    <button id="new-draft-btn" type="button">Novo draft</button>
+  </header>
+
+  <main>
+    <!-- 2. Área do campo -->
+    <section id="pitch" aria-label="Campo de futebol">
+      <p id="round-info">Ronda 1 de 11</p>
+      <div id="slots"></div>
+    </section>
+
+    <!-- 3. Área das 3 cartas da ronda -->
+    <section id="draft-area" aria-label="Opções da ronda">
+      <h2>Escolhe 1 jogador</h2>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
