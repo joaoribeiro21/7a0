@@ -1,5 +1,16 @@
 const FORMATION = ["GK", "LB", "CB", "CB", "RB", "CM", "CM", "CM", "LW", "ST", "RW"];
 
+const POSITION_GROUPS = {
+  GK: ["GK"],
+  LB: ["LB", "CB"],
+  CB: ["CB", "LB", "RB"],
+  RB: ["RB", "CB"],
+  CM: ["CM"],
+  LW: ["LW", "ST"],
+  ST: ["ST", "LW", "RW"],
+  RW: ["RW", "ST"]
+};
+
 const state = {
   players: [],
   squad: Array(FORMATION.length).fill(null),
@@ -23,20 +34,20 @@ function shuffle(list) {
 }
 
 function getOptionsForRound(targetPos) {
-  // 1. Tenta jogadores disponíveis na posição exata
-  let pool = state.players.filter(
+  const allowed = POSITION_GROUPS[targetPos] || [targetPos];
+
+  const exact = state.players.filter(
     (p) => !state.usedIds.has(p.id) && p.pos === targetPos
   );
 
-  // 2. Se faltarem cartas nessa posição, completa com outros disponíveis
-  if (pool.length < 3) {
-    const extras = state.players.filter(
-      (p) => !state.usedIds.has(p.id) && !pool.some((item) => item.id === p.id)
-    );
-    pool = pool.concat(shuffle(extras));
-  }
+  const compatible = state.players.filter(
+    (p) =>
+      !state.usedIds.has(p.id) &&
+      p.pos !== targetPos &&
+      allowed.includes(p.pos)
+  );
 
-  return shuffle(pool).slice(0, 3);
+  return [...shuffle(exact), ...shuffle(compatible)].slice(0, 3);
 }
 
 function renderSlots() {
