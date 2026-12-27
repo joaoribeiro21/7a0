@@ -10,6 +10,75 @@ const POSITION_GROUPS = {
   ST: ["ST", "LW", "RW"],
   RW: ["RW", "ST"]
 };
+const FIELD_LINKS = [
+  [0, 1], [0, 2], [0, 3], [0, 4],
+  [1, 2], [2, 3], [3, 4],
+  [1, 5], [2, 5], [2, 6], [3, 6], [3, 7], [4, 7],
+  [5, 6], [6, 7],
+  [5, 8], [6, 8], [6, 9], [7, 9], [7, 10],
+  [8, 9], [9, 10]
+];
+
+const chemInfoEl = document.getElementById("chem-info");
+
+function getSlotPositionScore(player, slotIndex) {
+  if (!player) return 0;
+  const targetPos = FORMATION[slotIndex];
+  if (player.pos === targetPos) return 2;
+
+  const allowed = POSITION_GROUPS[targetPos] || [targetPos];
+  return allowed.includes(player.pos) ? 1 : 0;
+}
+
+function getLinkScore(playerA, playerB) {
+  if (!playerA || !playerB) return 0;
+  let score = 0;
+  if (playerA.country && playerA.country === playerB.country) score += 2;
+  if (playerA.era && playerA.era === playerB.era) score += 2;
+  return score;
+}
+
+function calcChemistry(squad) {
+  const filled = squad.filter(Boolean);
+  if (filled.length === 0) {
+    return { points: 0, maxPoints: 1, percent: 0, avgOvr: 0, effectiveOvr: 0 };
+  }
+
+  let points = 0;
+  let maxPoints = 0;
+
+  // 1. Posição de cada jogador
+  squad.forEach((player, i) => {
+    if (!player) return;
+    points += getSlotPositionScore(player, i);
+    maxPoints += 2;
+  });
+
+  // 2. Ligações ativas entre jogadores já escolhidos
+  FIELD_LINKS.forEach(([a, b]) => {
+    if (squad[a] && squad[b]) {
+      points += getLinkScore(squad[a], squad[b]);
+      maxPoints += 4;
+    }
+  });
+
+  const percent = maxPoints > 0 ? Math.round((points / maxPoints) * 100) : 0;
+  const avgOvr = Math.round(
+    filled.reduce((sum, p) => sum + Number(p.ovr || 0), 0) / filled.length
+  );
+
+  // Pequeno bónus/penalização no OVR efetivo (ex.: até ±5 pontos)
+  const chemModifier = Math.round(((percent - 50) / 50) * 5);
+  const effectiveOvr = avgOvr + chemModifier;
+
+  return { points, maxPoints, percent, avgOvr, effectiveOvr };
+}
+
+function renderChemistry() {
+  if (!chemInfoEl) return;
+  const chem = calcChemistry(state.squad);
+  chemInfoEl.textContent = `Química: ${chem.percent}/100 (${chem.points}/${chem.maxPoints}) · OVR: ${chem.avgOvr} (Efetivo: ${chem.effectiveOvr})`;
+}
 
 const state = {
   players: [],
@@ -67,6 +136,8 @@ function renderSlots() {
 
     slotsEl.appendChild(slot);
   });
+  renderChemistry();
+
 }
 
 function renderCards() {
